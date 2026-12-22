@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Splitz_n_Joinz's icon: a file cut into three numbered chunks, the middle one pulled aside, on the dark
+       panel the AVA apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after
+       changing it. AppIcon-small.svg is the same picture on a pixel grid, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- chunk .001: the top of the page, with its folded corner -->
+  <path d="M60 50 Q60 42 68 42 H150 L184 76 V94 H60 Z" fill="#7aa2f7"/>
+  <path d="M150 42 V68 Q150 76 158 76 H184 Z" fill="#c0caf5"/>
+  <!-- chunk .002, pulled out to the right -->
+  <rect x="88" y="108" width="124" height="52" rx="6" fill="#9ece6a"/>
+  <!-- chunk .003: the foot of the page -->
+  <path d="M60 174 H184 V206 Q184 214 176 214 H68 Q60 214 60 206 Z" fill="#e0af68"/>
+
+  <!-- the file's lines of text, cut with it -->
+  <g fill="#1a1b26" fill-opacity="0.55">
+    <rect x="76"  y="62"  width="58" height="10" rx="5"/>
+    <rect x="76"  y="78"  width="92" height="8"  rx="4"/>
+    <rect x="104" y="122" width="92" height="10" rx="5"/>
+    <rect x="104" y="138" width="64" height="10" rx="5"/>
+    <rect x="76"  y="188" width="92" height="10" rx="5"/>
+  </g>
+</svg>

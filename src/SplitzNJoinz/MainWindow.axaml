@@ -4,6 +4,7 @@
         x:Class="SplitzNJoinz.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="Splitz_n_Joinz"
+        Icon="/Assets/AppIcon.ico"
         Width="780" MinWidth="560"
         SizeToContent="Height"
         WindowStartupLocation="CenterScreen"

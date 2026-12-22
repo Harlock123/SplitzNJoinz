@@ -31,25 +31,41 @@ dotnet test
 Publish a self-contained build for any desktop platform:
 
 ```sh
-dotnet publish src/SplitzNJoinz -c Release -r win-x64     --self-contained
-dotnet publish src/SplitzNJoinz -c Release -r osx-arm64   --self-contained
-dotnet publish src/SplitzNJoinz -c Release -r linux-x64   --self-contained
+dotnet publish src/SplitzNJoinz -c Release -r linux-x64 --self-contained \
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true
 ```
 
-(Also `win-arm64`, `osx-x64` and `linux-arm64`.)
+(Or `win-x64`, `win-arm64`, `osx-arm64`, `osx-x64`, `linux-arm64` and the rest; CI makes the macOS `.app`
+bundle on a Mac.)
 
 ## Downloads
 
-Every push to `main` refreshes the **Latest build (main)** pre-release on the Releases page with a
-self-contained build for Windows (x64, x86, arm64), macOS (x64, arm64) and Linux (x64, arm64, arm, musl).
-Tagging `v*` (e.g. `v0.1.0`) makes a proper release.
+Every push to `main` refreshes the **Latest build (main)** pre-release on the Releases page, and tagging `v*`
+(e.g. `v1.1.0`) makes a proper release. Each download is one self-contained program (no .NET to install), with
+the app's icon:
+
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `Splitz_n_Joinz.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `Splitz_n_Joinz.app`. It isn't
+  signed with an Apple developer ID, so the first time macOS won't open it: choose **Done**, then go to
+  **System Settings › Privacy & Security**, scroll down to the note about Splitz_n_Joinz and click
+  **Open Anyway**. If macOS says instead that the app "is damaged and can't be opened", it isn't: in Terminal,
+  in the folder the app is in, run this once and open it again:
+  ```sh
+  xattr -dr com.apple.quarantine Splitz_n_Joinz.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`; `linux-musl-*` for Alpine): untar and run
+  `./Splitz_n_Joinz`. To put it in the app launcher with its icon, run `./Splitz_n_Joinz install-desktop` once
+  (again after moving it; `uninstall-desktop` takes it out).
+
+`Splitz_n_Joinz --version` prints the version and exits.
 
 ## Layout
 
 | Project | |
 |---|---|
 | `src/SplitzNJoinz.Core` | Splitting, joining and chunk naming; no UI |
-| `src/SplitzNJoinz` | The Avalonia app (`Splitz_n_Joinz` executable) |
+| `src/SplitzNJoinz` | The Avalonia app (`Splitz_n_Joinz` executable); its icon in `Assets/` |
+| `packaging` | The macOS bundle's `Info.plist` and the release notes' install section |
 | `tests/SplitzNJoinz.Tests` | Round trips and edge cases for the core |
 | `tests/SplitzNJoinz.UiTests` | The window and view model, headless |
 
